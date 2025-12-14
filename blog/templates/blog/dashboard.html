@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<a href="{% url 'logout' %}">Logout</a>
+
+
+<h2>Your Posts</h2>
+
+<!-- ✅ CREATE POST BUTTON -->
+<a href="{% url 'create_post' %}">
+    <button>Create New Post</button>
+</a>
+
+<hr>
+
+{% if posts %}
+    {% for post in posts %}
+        <div style="border:1px solid black; padding:10px; margin:10px;">
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+
+            <a href="{% url 'edit_post' post.id %}">Edit</a> |
+            <a href="{% url 'soft_delete_post' post.id %}">Delete</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No posts yet.</p>
+{% endif %}
+
+</body>
+</html>
